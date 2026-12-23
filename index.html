@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luca Bevilacqua, Strategist</title>
+<meta name="claude:search" content="Portfolio website of Luca Bevilacqua, strategist and AI Champion in Paris. A black night sky of fine dots: a portrait made of dust breaks apart on scroll into stars, introduces SERVO, his second brain built in Obsidian, then shows his work as chapters orbiting a central star. Hovering a project shows a floating preview; clicking opens a project page with insight, strategy, idea and results.">
+<style>
+/* One sky, one ink, one violet. Massive type against fine dust. */
+@font-face{font-family:A;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:M;src:url(fonts/plex-mono.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#fafafa;--mu:#a9a8b3;--v:#9484ff;--vl:#b3a8ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 A,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+button,a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--vl);outline-offset:6px}
+.l{font:13px/1.5 M,ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap}
+.mu{color:var(--mu)}
+.g{font-weight:780;letter-spacing:-.055em;line-height:.86;white-space:nowrap}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#grain{position:fixed;inset:0;z-index:50;pointer-events:none;background:url(grain.png) 0 0/512px 512px;opacity:.5}
+section.s{position:relative;z-index:1;height:100vh;height:100svh}
+.lock{overflow:hidden}
+.pg #s3{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+#s1 .row{position:absolute;top:32px;left:24px;right:24px;display:flex;justify-content:space-between}
+#s1 h1{position:absolute;left:.6vw;top:41.5vh;font-size:min(17vw,27vh)}
+#s1 h1 span{display:block}
+#s1 h1 span+span{margin-left:12.5vw;margin-top:.03em}
+#s1 .hint{position:absolute;left:24px;bottom:28px}#s1 .hint{display:flex;flex-direction:column;align-items:center;gap:10px;animation:bob 2.4s ease-in-out infinite}#s1 .hint i{position:relative;width:1px;height:42px;background:rgba(255,255,255,.18);overflow:hidden}#s1 .hint i::after{content:"";position:absolute;left:-1px;top:-10px;width:3px;height:10px;border-radius:2px;background:#b3a8ff;animation:drop 2.4s cubic-bezier(.6,0,.4,1) infinite}@keyframes drop{0%{top:-10px;opacity:0}15%{opacity:1}75%{opacity:1}100%{top:42px;opacity:0}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (max-aspect-ratio:1/1){#s1 h1{top:15vh;font-size:17.4vw;left:4vw}#s1 h1 span+span{margin-left:6vw}#s1 .row{gap:16px;flex-wrap:wrap}}
+</style>
+<section class="s" id="s1">
+ <div class="row l"><span>Strategist</span><span>AI Champion</span><span>Paris</span></div>
+ <h1 class="g"><span>Luca</span><span>Bevilacqua</span></h1>
+ <p class="hint l"><i aria-hidden="true"></i>Scroll</p>
+</section>
+
+<style>
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+#s2a .i{font-size:clamp(22px,2.7vw,39px);font-weight:470;letter-spacing:-.022em;line-height:1.1}
+#s2a .g{font-size:min(26vw,42vh);margin:.06em 0 .12em}
+#s2b p{max-width:860px;font-size:clamp(26px,3vw,44px);line-height:1.1;font-weight:500;letter-spacing:-.028em;text-wrap:balance}
+#s2b em{font-style:normal;color:var(--vl)}
+#s2b p.sm{max-width:440px;margin-top:clamp(22px,3.6vh,34px);font-size:clamp(16px,1.3vw,19px);line-height:1.4;font-weight:430;letter-spacing:0;color:var(--mu)}
+#s2c .top{position:absolute;top:32px;left:0;right:0;text-align:center}
+.pil{position:absolute;inset:0}
+.pil>div{position:absolute;width:min(33vw,480px)}
+.pil>div:nth-child(1){left:13vw;top:21vh}.pil>div:nth-child(2){left:64vw;top:33vh;width:min(28vw,410px)}.pil>div:nth-child(3){left:31vw;top:64vh}
+.pil h2{font-size:clamp(30px,3.1vw,46px);font-weight:640;letter-spacing:-.035em;line-height:1;text-shadow:0 0 14px #000,0 0 14px #000,0 0 6px #000}
+.pil p{font-size:clamp(17px,1.35vw,20px);line-height:1.42;color:#ecebf2;margin-top:14px;text-wrap:pretty;text-shadow:0 0 12px #000,0 0 12px #000,0 0 6px #000,0 0 2px #000}
+@media (max-width:760px){.pil{inset:auto 7vw;top:18vh;display:grid;gap:10vh;text-align:center}.pil>div,.pil>div:nth-child(n){position:static;width:auto}.pil p{font-size:15px}}
+</style>
+<section class="s" id="s2a"><div class="c"><p class="i">Introducing</p><h2 class="g" data-nobox>SERVO</h2><p class="i">My personal engine for strategic thinking</p></div></section>
+<section class="s" id="s2b"><div class="c"><p>More than a digital tool, SERVO is a Reliance engine that illustrates my way of <em>discovering</em>, <em>thinking</em>, and <em>defining strategies</em>.</p><p class="sm">A tool designed within the spirit of Edgar&nbsp;Morin’s theory of Pensée&nbsp;Complexe.</p></div></section>
+<section class="s" id="s2c">
+ <p class="top l">In a few words, it is</p>
+ <div class="pil">
+  <div><h2>A mental space</h2><p>where I organise and connect everything that fuels my thinking — from cultural signals and strategic theories to insights, and readings.</p></div>
+  <div><h2>A method in motion</h2><p>constantly evolving with every new project, idea, strategic tension I encounter or strategy I wrote.</p></div>
+  <div><h2>A personal compass</h2><p>to rethink perspectives, connect unexpected dots, and surface questions &amp; patterns that unlock great ideas.</p></div>
+ </div>
+</section>
+
+<style>
+#s2d .bt{max-width:820px;font-size:clamp(28px,3.4vw,50px);line-height:1.06;font-weight:540;letter-spacing:-.032em;text-wrap:balance}
+#s2d .bs{margin-top:clamp(18px,3vh,28px);font-size:clamp(17px,1.4vw,21px);color:var(--mu)}
+</style>
+<section class="s" id="s2d"><div class="c"><p class="l mu" style="margin-bottom:22px">To sum up</p><p class="bt">Every project I deliver starts or ends with a connection in SERVO.</p></div></section>
+
+<style>
+#s3{overflow:hidden}
+#s3 .top{position:absolute;top:7vh;left:0;right:0;text-align:center;pointer-events:none}
+.mwt{font-size:min(11vw,17vh);font-weight:780;letter-spacing:-.055em;word-spacing:.2em;line-height:.86}
+#s3 .hint{position:absolute;left:24px;bottom:26px}@media (max-width:760px){#s3 .hint{left:0;right:0;text-align:center;bottom:52px}}
+#back{position:absolute;top:24px;left:50%;transform:translateX(-50%);padding:8px 12px;display:none}
+.chap #back{display:block}.chap #s3 .top,.chap #s3 .hint{display:none}
+.nd{position:absolute;left:0;top:0;will-change:transform}
+.ch{font-size:clamp(17px,1.65vw,24px);font-weight:540;letter-spacing:-.02em;white-space:nowrap;padding:6px 8px;text-shadow:0 0 10px #000,0 0 10px #000;transition:opacity .4s}
+.ch.mw{font-size:clamp(24px,2.4vw,34px);font-weight:620;letter-spacing:-.03em;pointer-events:none}
+.pj{display:none}
+.cn{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%}.chap .cn{display:none}
+.chap .ch,.chap .pj{opacity:0;pointer-events:none}
+.cp{text-align:left;padding:4px;opacity:0;pointer-events:none;transition:opacity .5s;text-shadow:0 0 10px #000,0 0 10px #000}
+.cp b{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:560;letter-spacing:-.02em;line-height:1.1}
+@media (max-width:820px){.cp span{width:auto}.ctitle{font-size:24px}}
+.cp span{display:block;font:12px/1.35 M,monospace;color:var(--mu);margin-top:6px;width:min(250px,44vw)}
+.cp.r{text-align:right}.cp.r span{margin-left:auto}
+.cp.dim{opacity:.55}
+.chap .cp.in{opacity:1;pointer-events:auto}.chap .cp.in.dim{opacity:.55}
+.ctitle{position:absolute;left:0;top:0;font-size:clamp(28px,2.8vw,40px);font-weight:600;letter-spacing:-.035em;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 0 14px #000}
+.chap .ctitle{opacity:1}
+#pv{position:absolute;left:0;top:0;width:clamp(170px,17vw,236px);pointer-events:none;opacity:0;transition:opacity .25s;transform-origin:0 0}
+#pv.on{opacity:1}
+#pv img{display:block;width:100%;box-shadow:0 18px 60px #000c;transform:rotate(1.5deg)}
+#pv p{margin-top:12px;white-space:normal}
+#s3 .foot{position:absolute;left:0;right:0;bottom:26px;text-align:center}.chap #s3 .foot{display:none}
+</style>
+<section class="s" id="s3">
+ <div class="top"><h2 class="mwt">MY WORK</h2></div><p class="hint l mu">Pick a point to open it</p>
+ <button id="back" class="l" data-c>Back to My Work</button>
+ <div id="nodes"></div>
+ <div id="pv" aria-hidden="true"><img alt=""><p class="l"></p></div>
+ <p class="foot l mu">Scroll for contact</p>
+</section>
+
+<style>
+#s4 .g{font-size:min(21vw,34vh);margin-bottom:.14em}
+#s4 .em{font-size:clamp(24px,3vw,44px);font-weight:520;letter-spacing:-.03em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}
+#s4 .em:hover{text-decoration-color:var(--vl)}
+#s4 .ln{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+#s4 .ln a,#s4 .ln button{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+#cv{display:inline-flex;align-items:center;gap:14px;margin-top:6vh;padding:16px 26px;border:1px solid #ffffff66;border-radius:40px;font-size:18px;font-weight:540}
+#cv i{width:9px;height:9px;border-radius:50%;background:var(--v);box-shadow:0 0 16px 6px #9484ff66}
+#cv:hover{border-color:var(--vl)}
+#cv[aria-disabled=true]{opacity:.55;pointer-events:none}
+#s4 .foot{position:absolute;left:24px;right:24px;bottom:26px;display:flex;justify-content:space-between}
+</style>
+<section class="s" id="s4"><div class="c">
+ <h2 class="g" data-nobox>Contact</h2>
+ <a class="em" href="mailto:lucabevilacqua.work@gmail.com">lucabevilacqua.work@gmail.com</a>
+ <div class="ln l"><a href="tel:+33614563731">+33 6 14 56 37 31</a><button id="copy" type="button">Copy my email</button></div>
+ <a id="cv" href="cv.png" target="_blank" rel="noopener" aria-disabled="true"><i></i><span>CV coming soon</span></a>
+</div>
+<div class="foot l"><span>Luca Bevilacqua</span><span>Paris</span></div>
+</section>
+
+<style>
+#pp{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;display:none;opacity:0;transition:opacity .45s}
+#pp.on{opacity:1}
+.ph{position:relative;min-height:100vh;min-height:100svh}
+.bar{position:absolute;left:24px;right:24px;top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
+.bar>*:last-child{justify-self:end}.bar button{padding:8px 0}
+.hero{position:absolute;left:1.8vw;right:34vw;bottom:11vh}
+.hero .l{display:block;margin:0 0 3vh 1.2vw;line-height:1.7}
+.hero h1{white-space:normal;overflow-wrap:normal}
+.shot{position:absolute;right:3vw;top:13vh;width:min(26vw,380px)}
+.shot img{display:block;width:100%;transform:rotate(1.5deg);box-shadow:0 30px 90px #000;transform-origin:50% 50%}
+.star{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--v);box-shadow:0 0 30px 14px #9484ff55;left:-56px;top:24%}
+.pb{position:relative;padding:12vh 3vw 30px;max-width:1440px;margin:0 auto}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:24px 4vw;padding:6vh 0;border-top:1px solid #ffffff22}
+.sec h3{font:13px/1.5 M,monospace;color:var(--mu);font-weight:500;padding-top:.45em}
+.sec p{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:#e4e3ea;max-width:44em;text-wrap:pretty}
+.sec p+p{margin-top:.8em}.sec b{color:#fff;font-weight:620}.sec .figs{margin-top:.4em;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.sec .figs b{color:var(--ink);font-weight:700}
+.gh{margin-top:12vh}.gh h3{margin-bottom:24px;font-weight:500}
+.gal{display:grid;gap:2.4vw;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.gal.pt{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.g2:not(.pt){grid-template-columns:minmax(0,1fr)}
+.gal img{display:block;width:100%;box-shadow:0 24px 70px #000}
+.ext span{display:block;margin-top:12px;white-space:normal}
+.shot.wide{width:min(44vw,660px);top:16vh}.shot.wide~.hero{right:48vw}
+.bd{padding:0 3vw}.bh{position:relative;left:auto;right:auto;bottom:auto;padding-top:17vh}
+.board{margin:6vh auto 0;max-width:1240px}.board img{display:block;width:100%;box-shadow:0 30px 90px #000}
+@media (max-width:820px){.shot.wide{width:88vw}.shot.wide~.hero{right:4vw}.sec{grid-template-columns:1fr;gap:10px}.gal,.gal.pt{grid-template-columns:1fr}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px 4vw;margin-top:8vh}
+.figs div{border-top:1px solid #ffffff4d;padding-top:28px;position:relative}
+.figs div::before{content:"";position:absolute;left:-3px;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--v)}
+.figs b{display:block;font-size:clamp(44px,4.5vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.figs span{display:block;margin-top:12px}
+.out{margin-top:6vh;font-size:clamp(22px,2vw,28px);font-weight:560;letter-spacing:-.02em}
+.out::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--v);margin-right:14px;vertical-align:.18em}
+.ext{display:inline-block;margin-top:5vh;font-size:20px;text-decoration:underline;text-underline-offset:6px}
+.nav{margin-top:16vh;border-top:1px solid #ffffff33}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:4vw;align-items:end;width:100%;padding:5vh 0 6vh;text-align:left}
+.nx .l{grid-column:1;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.nx .l i{width:9px;height:9px;border-radius:50%;background:var(--v);box-shadow:0 0 16px 6px #9484ff66}
+.nx b{grid-column:1;display:block;margin-top:2.4vh;font-size:clamp(44px,7.4vw,112px);font-weight:760;letter-spacing:-.05em;line-height:.9;transition:color .25s,transform .35s}
+.nx img{grid-column:2;grid-row:1/3;width:min(22vw,300px);box-shadow:0 24px 70px #000;transform:rotate(1.5deg);transition:transform .35s}
+.nx:hover b{color:var(--vl);transform:translateX(10px)}.nx:hover img{transform:rotate(0) scale(1.04)}
+.back{display:block;padding:10px 0 4px}
+@media (max-width:820px){.nx{grid-template-columns:1fr}.nx img{grid-column:1;grid-row:auto;width:60vw;margin-top:4vh}}
+@media (max-width:820px){
+ .hero{right:4vw;bottom:8vh}.shot{position:relative;right:auto;top:auto;margin:84px auto 0;width:min(62vw,300px)}
+ .ph{display:flex;flex-direction:column;padding-bottom:calc(8vh + 40vw)}.bar{grid-template-columns:1fr 1fr}.bar>*:nth-child(2){display:none}.star{left:-26px}
+}
+</style>
+<div id="pp" role="dialog" aria-modal="true" aria-label="Project"></div>
+
+<style>
+html.cc,html.cc *{cursor:none!important}
+#tip{position:fixed;left:0;top:0;z-index:99;pointer-events:none;color:var(--mu);opacity:0;white-space:nowrap}
+#cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none}
+.cc #cur{display:block}
+#cur i,#cur b,#cur svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+#cur i{width:11px;height:11px;border-radius:50%;background:#fff;transition:width .2s,height .2s}
+#cur b{width:40px;height:40px;border:2.5px solid #fff;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform .25s,opacity .2s}
+#cur.on i{width:8px;height:8px}
+#cur.on b{transform:translate(-50%,-50%) scale(1);opacity:1}
+#cur svg{width:62px;height:62px;opacity:0}
+#cur.bang svg{animation:bang .42s ease-out}
+@keyframes bang{0%{opacity:1;transform:translate(-50%,-50%) scale(.55)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+</style>
+<div id="cur" aria-hidden="true"><i></i><b></b><svg viewBox="-31 -31 62 62"><g stroke="#fff" stroke-width="3.6" stroke-linecap="butt"></g></svg></div>
+<div id="tip" class="l" aria-hidden="true">Pick a point to discover</div>
+<div id="grain" aria-hidden="true"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const V='#9484ff',root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------- content ---------------- */
+const CH=[
+ {id:'strategic-realizations',t:'Strategic Realizations'},
+ {id:'cannes-lions',t:'Cannes Lions'},
+ {id:'creative-ideas',t:'Creative Ideas'},
+ {id:'ai-vibe-coding',t:'AI & Vibe Coding'}];
+const P=[
+{id:'labaz',c:0,t:'LABAZ',who:'Région Île-de-France',what:'Creative campaign',g:['labaz-1','labaz-2','labaz-3'],gt:'Our creative campaign',
+ alt:['LABAZ poster: “T’es titulaire sur le banc, et c’est ok”','LABAZ poster: “Pour toi Voltaire c’est une station de métro, et c’est ok”','LABAZ poster: “Tu dis « j’arrive » alors que t’es pas partie, et c’est ok”'],
+ s:[['Context',['In 2025, the Île-de-France Regional Council launched LABAZ, an app packed with deals, perks, and useful finds for young people aged 15 to 25 across the region.','To boost both awareness and app downloads, we were asked to design a creative campaign targeting that same audience.']],
+    ['Strategy',['The Flop Era is a deliberately embraced phase in which young french people accept failing, stagnating, or simply no longer being “high-performing,” often with self-awareness, irony, and humor.','Today, this trend is embodied in a cultural expression familiar to every young person in France: <b>“Et c’est ok.”</b>','And in one instantly recognizable visual cue: <b>A direct look into the camera, paired with an uncertain smile.</b>']]],
+ f:[['+61.60%','Sign-up growth'],['592,790','Contest entries'],['430,640','Registered users']]},
+{id:'secondary-consequences',c:0,t:'Secondary Consequences',who:'J&J Innovative Medicine',what:'PR & PA RFP',g:['jnj-1','jnj-2'],
+ alt:['Medicine leaflet with a new section, Les Conséquences Secondaires','Leaflet section listing the secondary consequences of being a caregiver'],
+ s:[['Context',['One in two caregivers reports a health consequence of their role (DREES, 2024), yet French law gives them no status, no rights, no duties. For its 140th anniversary, J&J France makes supporting caregivers its major annual cause.']],
+    ['Insight',['Every medicine comes with a leaflet that tells the truth about what the treatment costs the patient.','Nobody tells the truth about what care costs the person giving it.']],
+    ['Creative Idea: “Secondary Consequences”',['J&J Innovative Medicine adds a new section to its medicine leaflets, co-written with a collective of caregiver associations.','As it already lists secondary effects, leaflets now lists what caregivers live through: fatigue, isolation, anxiety, mental overload.','One symbolic gesture gives official existence to what the law doesn’t yet recognize, sets a new industry standard, and pushes toward an official caregiver status.']]]},
+{id:'mediawan',c:0,t:'Mediawan',who:'Mediawan',what:'Brand Platform',g:['mediawan-1','mediawan-2'],
+ alt:['Brand platform page: Avec passion, over a couple riding a scooter','Brand platform page: the Mediawan manifesto'],
+ s:[['The request',['Make Mediawan, the Group, emerge as a brand in its own right, rather than staying in the shadow of the entities that compose it.','<b>Emerge:</b> establish Mediawan and its brand versus the actors within the Group.','<b>Align:</b> rally every actor of the Group behind one strong brand.','<b>Project:</b> carry the Group’s European and international ambitions.']],
+    ['The deliverable',['A long-term strategic brand platform that defines what makes Mediawan unique:','Its promise, values, scope, and positioning.']]]},
+{id:'unsubscribe',c:1,t:'Unsubscribe',who:'Médecins Sans Frontières',what:'Young PR Lions 2024, qualification',g:['msf-1','msf-2'],
+ alt:['#Unsubscribe campaign visual: a QR code in the gym where you don’t go anymore','The French final of the Young PR Lions qualification'],
+ s:[['Challenge',['Within 24 hours, create an impactful PR campaign for Médecins Sans Frontière to raise awareness, and boost donations from the French public.']],
+    ['Strategy',['While donations in France are declining, subscription spending is on the rise, with many people paying for services they don’t even use. In fact, 25% of the French have “ghost” subscriptions, costing an average of €240 per person annually:','→ resulting in over €1.5 billion wasted each year.']],
+    ['Our Idea',['Transform this wasted amount into donations for Médecins Sans Frontière France through a PR campaign:','<b>Unsubscribe - The only subscription it is worth forgetting.</b>','Médecins Sans Frontières launches a campaign inviting the French public to scan a QR code leading to a page where, by entering their bank details, they can identify and cancel unused subscriptions. At the end, MSF suggests users donate 10, 15 or 20% of the money saved to support the NGO.']]],
+ o:'French competition winner'},
+{id:'stock-and-change',c:1,t:'Stock & Change',who:'Jood',what:'Young PR Lions, Cannes Lions 2024',g:['jood-1'],
+ alt:['Stock & Change: Jood creates JOODK (JDK), the Morocco’s first job-creating stock share, with the Casablanca Stock Exchange'],
+ s:[['Challenge',['Within 24 hours, create a PR campaign for Jood targeting Moroccan business leaders to make the launch of Jood Kitchen a national success.']],
+    ['Strategy',['Morocco’s NGOs struggle to capture business leaders’ attention, as they often compete with abundant and attractive business opportunities.','Thus, to compete with other business opportunities and attract the attention of business leaders, you need to be where their eyes are every day. In other words, we need to transform philanthropy into a concrete business opportunity.']],
+    ['Creative Idea',['<b>STOCK & CHANGE</b>','In partnership with the Casablanca Stock Exchange, Jood Kitchen creates its own (fictive) stock market share JOODK (JDK). An IPO that Moroccan CEOs could not miss.','<b>Its uniqueness?</b> Its value is not defined in money but in the number of jobs created by investing for Jood Kitchen.']]],
+ o:'6th out of 30 countries'},
+{id:'orange-passe-au-gris',c:2,t:'Orange passe au gris',who:'Orange',what:'Proactive idea',board:'orange-board',alt:['Orange passe au gris: context, insight and idea board']},
+{id:'travel-mode',c:2,t:'Travel Mode',who:'Renault',what:'Proactive idea',board:'renault-board',alt:['Renault Travel Mode: context, starter point and idea board']},
+{id:'paws-crew',c:2,t:'Paws Crew',who:'Royal Canin',what:'Proactive idea',board:'paws-board',alt:['Paws Crew for Royal Canin: problem, insight and idea board']},
+{id:'ai-influencers',c:3,t:'AI Influencers',who:'Publicis Event',what:'“Anticipating risks, unleashing potential.”',g:['ai-1','ai-2','ai-3'],
+ alt:['Event visual: IA & influenceurs, anticiper les risques, libérer le potentiel','Round table during the event','Round table during the event'],
+ s:[['Challenge',['The rise of AI-generated influencers has sparked essential discussions on ensuring authenticity and ethics in their roles. Publicis Consultants is committed to responsible AI influence, guiding clients through this transformation by promoting ethical practices and increasing industry awareness.']],
+    ['The event',['It is in this context we organized 3 round tables in partnership with the media Usbek & Rica: <b>“AI and Influencers: anticipating risks, unleashing potential.”</b>','<b>Panel 1: Regulating Influencer Marketing in France</b><br>Current regulations, future developments, national strategy.','<b>Panel 2: Professional Oversight and Practical Solutions</b><br>Ethical standards, compliance, promoting a positive image.','<b>Panel 3: Everyday actors in the Influence Ecosystem</b><br>Challenges for platforms and creators, opportunities for advertisers.']]]},
+{id:'bebehex',c:3,t:'#BEBEHEX',who:'Vibe-coded web-app',what:'Turning baby sounds into colors',g:['bebehex-1','bebehex-2'],
+ alt:['BEBEHEX home screen: tap to listen to baby','BEBEHEX result: bababa becomes #BABABA, a pearl grey, with its palette'],
+ s:[['Starting Point',['76% of parents believe it’s important to involve their child in decorating their room.','But good luck figuring out the tastes and favorite colors of a baby who can only babble.']],
+    ['Insight',['Baby babble and hexadecimal color codes speak the same language, almost by accident.','“Baba”, “gaga”, “dada”: these repeated syllables map naturally onto hexadecimal notation.','What sounds like meaningless babbling to a parent is, structurally, already close to a color code waiting to be read.']],
+    ['The Idea',['#BEBEHEX, a web-app making that hidden connection literal: it turns the child’s first sounds into a unique HEX color, which becomes the base of their room’s palette.','It’s the first decorating decision ever made with their child, before the child can even speak.']]]},
+{id:'flaner',c:3,t:'FLÂNER',who:'Vibe-coded tiny website',what:'A stroll',g:['flaner-2','flaner-1'],
+ alt:['FLÂNER: a pixel Paris street with passers-by','FLÂNER home screen: an ordinary afternoon in Paris'],
+ s:[['',['Scroll to move forward.','Head home whenever you like, and see what this walk was really about.']]],
+ u:['https://flaner.org/','Try the experience here: flaner.org'],ps:'PS: if the link doesn’t work at your workplace, try again via your 5G hotspot.'}
+];
+P.forEach(p=>{p.img=p.board||p.g[0];CH[p.c].p=(CH[p.c].p||[]).concat(p)});
+
+/* ---------------- canvas ---------------- */
+const cv=$('#sky'),mainCtx=cv.getContext('2d'),dummy=document.createElement('canvas').getContext('2d');let ctx=mainCtx;const layer=document.createElement('canvas'),lx=layer.getContext('2d');
+let W=0,H=0,DPR=1,dust=null,N=0,hx,hy,sx,sy,ha,sa,hr,sr,st,vi,lastP=-1,t0=performance.now();
+let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+const glow=(c,x,y,r,a)=>{const G=c.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,`rgba(148,132,255,${a})`);G.addColorStop(1,'rgba(148,132,255,0)');c.fillStyle=G;c.globalAlpha=1;c.fillRect(x-r,y-r,2*r,2*r)};
+const disc=(c,x,y,r,a,f='#fff')=>{c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(.1,r),0,7);c.fill()};
+const seg=(c,a,b,al,w=.75)=>{c.globalAlpha=al;c.strokeStyle='#fff';c.lineWidth=w;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()};
+
+function heroMap(){ // portrait frame (1440x900, figure on the right) to the screen
+ if(W/H>1){const s=Math.min(W/1440,H/900);return[s,W-1440*s+W*.04,H-900*s]}
+ const s=Math.min(W*1.06/980,H*.62/900);return[s,W/2-905*s,H-900*s]}
+function seed(){
+ const n=dust.length/4;N=n;hx=new Float32Array(n);hy=new Float32Array(n);sx=new Float32Array(n);sy=new Float32Array(n);
+ ha=new Float32Array(n);sa=new Float32Array(n);hr=new Float32Array(n);sr=new Float32Array(n);st=new Float32Array(n);vi=new Uint8Array(n);
+ sd=11;for(let i=0;i<n;i++){const fx=dust[i*4],fy=dust[i*4+1];hr[i]=dust[i*4+2]/100;ha[i]=dust[i*4+3]/100;
+  sx[i]=R();sy[i]=R();const q=R();sa[i]=.03+Math.pow(q,2.8)*.5;sr[i]=.32+Math.pow(R(),3)*.6;
+  st[i]=Math.min(.55,Math.max(0,(1-(fx-560)/820)*.42+R()*.16));if(R()<.0008)vi[i]=1;else if(R()<.028)vi[i]=3}
+ V4.forEach((p,j)=>{hx[j]=-1;vi[j]=2})}
+const V4=[[1116,232],[1208,372],[1302,188],[1172,520]];
+function place(){const[s,ox,oy]=heroMap();for(let i=0;i<N;i++){hx[i]=dust[i*4]*s+ox;hy[i]=dust[i*4+1]*s+oy}
+ V4.forEach((p,j)=>{hx[j]=p[0]*s+ox;hy[j]=p[1]*s+oy;ha[j]=1;hr[j]=2.6})}
+
+function drawDust(p){ // portrait at p=0, sky at p=1
+ lx.setTransform(DPR,0,0,DPR,0,0);lx.clearRect(0,0,W,H);
+ const B=Array.from({length:9},()=>[]),VB=[],VD=[];
+ for(let i=0;i<N;i++){let q=sm(st[i],st[i]+.45,p);let x,y,a,r;
+  if(q<=0){x=hx[i];y=hy[i];a=ha[i];r=hr[i]}
+  else{const e=q*q*(3-2*q),X=sx[i]*W,Y=sy[i]*H,b=Math.sin(q*Math.PI);x=hx[i]+(X-hx[i])*e+b*90*(st[i]-.2);y=hy[i]+(Y-hy[i])*e-b*40*(sx[i]-.5);
+   a=ha[i]+(sa[i]-ha[i])*e;r=hr[i]+(sr[i]-hr[i])*e;if(vi[i]==1){a=a+(1-a)*e;r=r+(2.2-r)*e}}
+  if(x<-4||y<-4||x>W+4||y>H+4||a<.02)continue;
+  if(vi[i]==3&&q<.6){VD.push(x,y,r*1.35,a);continue}
+  (vi[i]&&vi[i]!=3&&(vi[i]==2||q>.5)?VB:B[Math.min(8,a*9|0)]).push(x,y,r)}
+ lx.fillStyle='#fff';B.forEach((b,k)=>{lx.globalAlpha=(k+.5)/9;for(let j=0;j<b.length;j+=3){const r=b[j+2];lx.fillRect(b[j]-r,b[j+1]-r,r*2,r*2)}});
+ lx.fillStyle="#b3a8ff";for(let j=0;j<VD.length;j+=4){lx.globalAlpha=Math.min(1,VD[j+3]*.6+.45);const r=VD[j+2];lx.fillRect(VD[j]-r,VD[j+1]-r,r*2,r*2)}
+ for(let j=0;j<VB.length;j+=3){glow(lx,VB[j],VB[j+1],VB[j+2]*4,.28);disc(lx,VB[j],VB[j+1],VB[j+2],1,V)}
+ lx.globalAlpha=1}
+
+/* ---------------- SERVO networks ---------------- */
+const NET={
+ s2a:{h:[[720,450,0,0],[196,170,15,140,1],[470,120,9,100],[968,132,11,115],[1262,196,13,130],[1376,470,8,95],[1226,742,16,145,1],[892,790,9,95],[560,776,11,110],[236,726,14,135],[66,452,8,95]],
+  e:[[0,1],[0,2],[0,3],[0,4],[0,6],[0,9],[0,5],[0,10],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,1]]},
+ s2b:{h:[[212,236,17,150,1],[452,150,9,105],[118,520,10,120],[330,716,15,140],[640,770,10,105,1],[884,150,13,120],[1206,226,11,125],[1322,452,14,130,1],[1096,724,17,150],[1330,740,8,100],[690,205,7,80]],
+  e:[[0,1],[0,2],[1,10],[10,5],[2,3],[3,4],[5,6],[6,7],[7,8],[8,4],[7,9],[8,9]]},
+ s4:{h:[[180,210,14,135,1],[430,120,8,95],[1010,128,10,105],[1270,240,13,130],[1360,560,8,90],[1150,770,15,140,1],[760,800,9,95],[330,760,12,120],[86,520,9,100]],
+  e:[[0,1],[0,8],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[1,2]]},
+ s2d:({B:{h:[[720,760,16,130,1],[300,640,12,115],[1120,620,13,120,1],[290,220,11,110],[1150,220,12,115]],e:[[0,1],[0,2],[1,3],[2,4]]},
+  C:{h:[[140,120,8,85],[560,140,6,70],[1290,110,7,80],[990,230,9,90,1],[250,580,10,100,1],[1180,620,9,95],[640,720,11,105],[880,830,7,80],[90,830,6,70]],e:[[0,1],[3,2],[4,6],[6,7],[5,7],[3,5],[4,8]]}}).C,
+ s2c:{h:[null,null,null,[1250,150,7,90],[1290,780,8,95],[70,500,6,80]],
+  e:[[0,1],[1,2],[2,0],[1,3],[2,4],[0,5]]}};
+const G={};
+function build(id){
+ const sec=$('#'+id),top=sec.getBoundingClientRect().top,k=Math.max(.5,Math.min(W/1440,H/900)),def=NET[id];
+ const box=$$('p,h2',sec).filter(e=>!e.hasAttribute('data-nobox')).map(e=>{const r=e.getBoundingClientRect();return[r.left-26,r.top-top-22,r.right+26,r.bottom-top+22]});
+ const inB=(x,y)=>box.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
+ const cross=(a,b)=>{for(let t=0;t<=1;t+=.025)if(inB(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return 1;return 0};
+ let pil=$$('.pil h2',sec).map((e,i)=>{const r=e.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(e);const tr=rg.getBoundingClientRect();return W>760?[r.left-30,r.top-top+r.height*.55,9,135,1]:[(r.left+r.right)/2,r.top-top-46,17,165,1]});
+ const hub=def.h.map((h,i)=>h?[h[0]/1440*W,h[1]/900*H,h[2],h[3]*k,h[4]]:pil[i]).filter(Boolean);
+ if(W<=760&&id=='s2c')hub.forEach((h,i)=>{if(i>2)h[2]=0});
+ const L=[],D=[];sd=id.length*97;
+ def.e.forEach(([a,b])=>{if(W<=760&&id=='s2c'&&(a>2||b>2))return;const tri=id=='s2c'&&a<3&&b<3&&W>760;if(hub[a]&&hub[b]&&(id=='s2a'||tri||!cross(hub[a],hub[b])))L.push([hub[a],hub[b],tri?.55:.3])});
+ hub.forEach((h,hi)=>{const ang=[];let n=0,tries=0;while(n<h[2]&&tries++<200){const a=id=='s2c'&&hi<3&&W>760?Math.PI/2+R()*Math.PI:R()*6.283,r=(.3+.7*R())*h[3],p=[h[0]+Math.cos(a)*r,h[1]+Math.sin(a)*r];
+   if(p[0]<4||p[0]>W-4||p[1]<4||p[1]>H-4||inB(...p)||cross(h,p)||ang.some(z=>Math.abs(Math.atan2(Math.sin(z-a),Math.cos(z-a)))<.22))continue;ang.push(a);n++;const d=[p[0],p[1],1.5+R()*.9,hi,R()<.06];L.push([h,d,.27]);D.push(d)}});
+ D.forEach((d,i)=>{if(i%3||id=='s2c')return;let best=null,bd=120*k;D.forEach(o=>{if(o[3]==d[3])return;const dd=Math.hypot(o[0]-d[0],o[1]-d[1]);if(dd<bd){bd=dd;best=o}});if(best&&!cross(d,best))L.push([d,best,.2])});
+ const C=[];if(def.conv){const T=[W/2,H+OC[1]];hub.forEach(h=>{if(!cross(h,T))C.push([h,T,.42])});D.forEach((d,i)=>{if(i%3==0&&!cross(d,T))C.push([d,T,.18])})}
+ G[id]={L,D,hub,C}}
+function drawNet(id,dy,al,gr=1){const n=G[id];if(!n)return;ctx.save();ctx.translate(0,dy);const GR=(a,b)=>gr>=1?b:[a[0]+(b[0]-a[0])*gr,a[1]+(b[1]-a[1])*gr];
+ if(n.C.length){const ca=dy<0?Math.max(0,1+dy/H*.55):al;n.C.forEach(([a,b,o])=>seg(ctx,a,b,o*ca,.7))}
+ n.L.forEach(([a,b,o])=>seg(ctx,a,GR(a,b),o*al));
+ n.D.forEach(d=>disc(ctx,d[0],d[1],d[2]*Math.min(1,gr*1.2),.95*al*Math.min(1,gr*1.5),d[4]?V:'#fff'));
+ n.hub.forEach(h=>{if(!h[2]&&h!==n.hub[0])return;if(id=='s2a'&&h===n.hub[0])return;if(h[4]){glow(ctx,h[0],h[1],id=='s2c'?44:34,.5*al);disc(ctx,h[0],h[1],id=='s2c'?7.5:6.5,al,V)}else disc(ctx,h[0],h[1],3.2+h[2]*.08,al)});
+ ctx.restore()}
+
+/* ---------------- My Work orbits ---------------- */
+const ORB=[[250,92,.2],[395,140,-.08],[540,190,.12],[650,232,-.05]],A0=[-2.2,-.75,2.45,.95],OFF=[[.3,-.34,.62],[.34,-.4],[.28,-.33,.64],[.24,-.3,.56]];
+let hovCh=null,OC=[0,0],OK=1,tall=false,chap=-1,z=0,hov=null,pvFor=null;
+const nodes=$('#nodes');
+nodes.innerHTML=`<span class="nd ch mw" hidden></span>`+CH.map((c,i)=>`<button class="nd ch" data-c data-ch="${i}">${esc(c.t)}</button><button class="nd cn" data-c data-ch="${i}" tabindex="-1" aria-hidden="true"></button>`).join('')+
+ P.map(p=>`<button class="nd pj" data-c data-p="${p.id}" aria-label="${esc(p.t)}, ${esc(CH[p.c].t)}"></button>`).join('')+
+ P.map(p=>`<button class="nd cp" data-c data-p="${p.id}" data-cp><b>${esc(p.t)}</b><span>${esc(p.who)}, ${esc(p.what.toLowerCase())}</span></button>`).join('')+
+ `<span class="ctitle"></span>`;
+const elMW=$('.mw',nodes),elCH=$$('.ch[data-ch]',nodes),elCN=$$('.cn',nodes),elPJ=$$('.pj',nodes),elCP=$$('.cp',nodes),elCT=$('.ctitle',nodes);
+function orbit(o,a){const x=Math.cos(a)*o[0]*OK,y=Math.sin(a)*o[1]*OK,t=o[2]+(tall?Math.PI/2:0);return[OC[0]+x*Math.cos(t)-y*Math.sin(t),OC[1]+x*Math.sin(t)+y*Math.cos(t),Math.sin(a)]}
+function chapGeo(){if(W<=820)return{C:[W*.3,H*.52],rx:W*.2,ry:H*.27,t:0};return{C:[W*.36,H*.5],rx:Math.min(430,W*.3),ry:Math.min(215,H*.24),t:-.12}}
+const cpt=(g,a)=>{const x=Math.cos(a)*g.rx,y=Math.sin(a)*g.ry;return[g.C[0]+x*Math.cos(g.t)-y*Math.sin(g.t),g.C[1]+x*Math.sin(g.t)+y*Math.cos(g.t),Math.sin(a)]};
+const CA=()=>W<=820?{3:[-1.05,0,1.05],2:[-.7,.7]}:{3:[-.62,2.55,.72],2:[-.62,2.4]};
+let POS={};
+function drawOrbits(dy,now){
+ const time=calm?0:(now-t0)/1000,za=z;ctx.save();ctx.translate(0,dy);POS={};
+ const mainA=1-za;
+ // main system
+ ORB.forEach((o,k)=>{for(let a=-Math.PI;a<Math.PI;a+=.012){const[x,y,s]=orbit(o,a);disc(ctx,x,y,.62,(.12+.38*(s*.5+.5))*mainA)}});
+ glow(ctx,OC[0],OC[1],120*Math.max(.6,OK),.55*mainA+.25*za);disc(ctx,OC[0],OC[1],16*Math.max(.7,OK),mainA,V);
+ ORB.forEach((o,k)=>{const a=A0[k]+time*(.035-.006*k),[x,y,s]=orbit(o,a),sc=.75+.35*(s*.5+.5);POS['c'+k]=[x,y,sc];
+  CH[k].p.forEach((p,j)=>{const[px,py]=orbit(o,a+OFF[k][j]);POS[p.id]=[px,py]});
+  if(k!==chap||za<.01){const h=hovCh===k?1.3:1;glow(ctx,x,y,46*sc*h,(hovCh===k?.75:.5)*mainA);disc(ctx,x,y,8*sc*h,mainA,V)}});
+ // chapter system
+ if(chap>=0&&za>.01){const g=chapGeo(),from=POS['c'+chap],e=za*za*(3-2*za),C=[from[0]+(g.C[0]-from[0])*e,from[1]+(g.C[1]-from[1])*e];
+  const G2={...g,C,rx:g.rx*e,ry:g.ry*e};
+  for(let a=-Math.PI;a<Math.PI;a+=.006){const[x,y,s]=cpt(G2,a);disc(ctx,x,y,.75,(.25+.5*(s*.5+.5))*za)}
+  glow(ctx,C[0],C[1],130,.6*Math.max(za,.5));disc(ctx,C[0],C[1],8+10*e,1,V);POS.center=C;
+  CH[chap].p.forEach((p,j)=>{const[x,y]=cpt(G2,CA()[CH[chap].p.length][j]);POS['k'+p.id]=[x,y];const on=hov==p.id;if(on)glow(ctx,x,y,40,.75*za);disc(ctx,x,y,on?6:5,.95*za)});
+  glow(ctx,-60*e+OC[0]*(1-e),H*1.06*e+OC[1]*(1-e),300,.3*za)}
+ // dotted link to the preview
+ if(hov&&$('#pv').classList.contains('on')){const p=chap>=0&&za>.5?POS['k'+hov]:POS[hov],r=$('#pv img').getBoundingClientRect(),top=$('#s3').getBoundingClientRect().top;
+  if(p){const tx=r.left>p[0]?r.left-8:r.right+8,ty=r.top-top+r.height*.3;ctx.setLineDash([2,4]);seg(ctx,[p[0]+(tx>p[0]?16:-16),p[1]],[tx,ty],.5,.8);ctx.setLineDash([])}}
+ ctx.restore();
+ // labels follow their stars
+ const L=(el,x,y)=>{el.style.transform=`translate(${x}px,${y}px)`};
+ elCN.forEach((el,k)=>{const[x,y]=POS['c'+k];L(el,x,y)});
+ elCH.forEach((el,k)=>{const[x,y,sc]=POS['c'+k];L(el,x-el.offsetWidth/2,y-36*sc-el.offsetHeight/2)});
+ elPJ.forEach(el=>{const p=POS[el.dataset.p];L(el,p[0],p[1])});
+ if(chap>=0){const g=chapGeo();elCT.textContent=CH[chap].t;if(W<=820){elCT.style.transform='translateX(-50%)';elCT.style.left='50%';elCT.style.top='76px'}else{elCT.style.left='0';elCT.style.top='0';L(elCT,(POS.center||g.C)[0]-elCT.offsetWidth/2,(POS.center||g.C)[1]+30)}
+  elCP.forEach(el=>{const p=POS['k'+el.dataset.p];if(!p)return;const r=false;el.style.maxWidth=(W-p[0]-34)+'px';L(el,r?p[0]-el.offsetWidth-18:p[0]+18,p[1]-16)})}
+}
+
+/* ---------------- frame ---------------- */
+const s3top=$('#s3 .top'),secs=['s1','s2a','s2b','s2c','s3'].map(i=>$('#'+i));
+let MT=null;const CUR=new Map();
+function morphSetup(){const n=G.s2d;if(!n)return;sd=4242;
+ const pts=[...n.hub.filter(h=>h[2]>0).map(h=>({src:h,x:h[0],y:h[1],r:h[4]?6.5:3.2+h[2]*.08,v:!!h[4],hub:1})),...n.D.map(d=>({src:d,x:d[0],y:d[1],r:d[2],v:!!d[4]}))];
+ const hubs=pts.filter(p=>p.hub).sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2));
+ hubs[0].t='c';const rest=hubs.slice(1).sort((a,b)=>b.v-a.v);for(let k=0;k<4;k++)rest[k].t=k;
+ pts.forEach(p=>{if(p.t===undefined)p.t=['o',R()*4|0,R()*6.283];p.st=R()*.35});MT=pts}
+function drawMorph(m,dy){
+ const e=x=>x*x*(3-2*x),n=G.s2d;if(!MT)morphSetup();
+ ORB.forEach(o=>{for(let a=-Math.PI;a<Math.PI;a+=.012){const[x,y,s]=orbit(o,a);disc(ctx,x,y+dy,.62,(.12+.38*(s*.5+.5))*m*m)}});
+ MT.forEach(p=>{let tx,ty,tr,tv=1;
+  if(p.t==='c'){tx=OC[0];ty=OC[1];tr=16*Math.max(.7,OK)}
+  else if(typeof p.t=='number'){const[x,y,sc]=POS['c'+p.t];tx=x;ty=y;tr=8*sc}
+  else{[tx,ty]=orbit(ORB[p.t[1]],p.t[2]);tr=.62;tv=0}
+  ty+=dy;const q=e(Math.min(1,Math.max(0,(m-p.st)/.65))),b=Math.sin(q*Math.PI)*28*(p.st-.17),x=p.x+(tx-p.x)*q-b,y=p.y+(ty-p.y)*q+b,rr=p.r+(tr-p.r)*q;
+  if(tv)CUR.set(p.src,[x,y]);if(tv){const vi=p.v||q>.45;if(vi)glow(ctx,x,y,p.t==='c'?120*Math.max(.6,OK)*q+rr*4*(1-q):rr*5.6,.55*Math.max(q,p.v?1:0));disc(ctx,x,y,rr,1,vi?V:'#fff')}
+  else disc(ctx,x,y,rr,.95*(1-q*q*q),p.v?V:'#fff');CUR.set(p.src,[x,y])});
+ n.L.forEach(([a,b,o])=>{const A=CUR.get(a)||a,B=CUR.get(b)||b;seg(ctx,A,B,o*Math.pow(1-m,1.4))})}
+const REV=['#s2a .c','#s2b .c','#s2c .pil','#s2c .top','#s2d .c','#s4 .c'].map(q=>{const e=$(q);return[e,e.closest('section')]});
+let sY=null,tipOn=false,PX=null,PY=null;const tip=$('#tip');
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;PX=e.clientX;PY=e.clientY;tip.style.transform=`translate(${PX+24}px,${PY+10}px)`},{passive:true});
+function showTip(){tip.style.transition='none';tip.style.opacity=1;if(PX==null){tip.style.transform=`translate(${(W-tip.offsetWidth)/2}px,${H*.8}px)`}void tip.offsetWidth;tip.style.transition=calm?'opacity 1s linear 4s':'opacity 5s cubic-bezier(.5,0,.9,.6)';tip.style.opacity=0}
+function frame(now){
+ requestAnimationFrame(frame);if(!dust)return;
+ sY=sY==null||calm?scrollY:sY+(scrollY-sY)*.085;if(Math.abs(scrollY-sY)<.4)sY=scrollY;
+ const p=Math.min(1,Math.max(0,sY/(H*.9)));
+ if(p!==lastP){drawDust(p);lastP=p}
+ z+=((chap>=0?1:0)-z)*(calm?1:.1);if(Math.abs(z-(chap>=0?1:0))<.002)z=chap>=0?1:0;
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;ctx.drawImage(layer,0,0,W,H);
+ if(pageOpen)return;
+ const t3=secs[4].getBoundingClientRect().top,ts=t3+scrollY-sY,morph=ts>0&&ts<H&&t3<H&&chap<0;
+ ['s2a','s2b','s2c','s2d','s4'].forEach(id=>{if(morph&&id=='s2d')return;const t=$('#'+id).getBoundingClientRect().top;if(t>-H&&t<H){const gv=t>0?sm(0,1,1-t/H*1.15):1;drawNet(id,t,Math.max(0,1-Math.abs(t)/H*1.3),calm?1:gv)}});
+ REV.forEach(([el,sec])=>{const t=sec.getBoundingClientRect().top;if(t>-H&&t<H){const k=calm?1:sm(.2,.8,1-Math.abs(t)/H);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*(t>0?28:-18)}px)`}});
+ if(!pageOpen&&chap<0&&Math.abs(t3)<H*.08&&ts<=2){if(!tipOn){tipOn=true;showTip()}}else if(Math.abs(t3)>H*.6&&tipOn){tipOn=false;tip.style.transition='none';tip.style.opacity=0}
+ if(morph){const m=1-ts/H;ctx=dummy;drawOrbits(t3,now);ctx=mainCtx;drawMorph(m,t3);nodes.style.opacity=s3top.style.opacity=Math.max(0,(m-.82)/.18);nodes.style.pointerEvents=m>.95?'':'none'}
+ else{nodes.style.opacity=s3top.style.opacity='';nodes.style.pointerEvents='';if(ts<=0&&t3>-H||chap>=0)drawOrbits(t3,now)}
+}
+function size(){
+ W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,1.75);
+ for(const c of[cv,layer]){c.width=W*DPR;c.height=H*DPR}
+ tall=W/H<.9;OC=[W/2,H*(tall?.58:.57)];
+ OK=tall?Math.min((W/2-28)/232,(H*.42-60)/650):Math.min((W/2-40)/650,H*.27/232,(H*.43-80)/232);
+ if(dust)place();lastP=-1;
+ ['s2a','s2b','s2c','s2d','s4'].forEach(build);MT=null}
+
+/* ---------------- interactions ---------------- */
+const pv=$('#pv'),s3=$('#s3');
+function showPv(id){const p=P.find(q=>q.id==id),pos=chap>=0?POS['k'+id]:POS[id];if(!p||!pos)return;hov=id;pvFor=id;
+ $('img',pv).src=`img/${p.img}.jpg`;$('img',pv).alt=p.alt[0];$('p',pv).textContent=`${p.t}. Click to open`.toUpperCase();
+ const w=pv.offsetWidth,gap=chap>=0?250:70,right=pos[0]+gap+w<W-24;let x=right?pos[0]+gap:pos[0]-gap-w;if(chap<0&&!right&&x<24)x=24;
+ const y=Math.max(70,Math.min(H-pv.offsetHeight-60,pos[1]-110));pv.style.transform=`translate(${x}px,${y}px)`;pv.classList.add('on')}
+function hidePv(){hov=null;pvFor=null;pv.classList.remove('on')}
+function openChap(k,push=true){if(scrollY<secs[4].offsetTop-2)scrollTo({top:secs[4].offsetTop,behavior:'instant'});chap=k;root.classList.add('chap');document.body.classList.add('lock');
+ elCP.forEach(el=>el.classList.toggle('in',CH[k].p.some(p=>p.id==el.dataset.p)));hidePv();if(push)setHash(CH[k].id);$('#back').focus({preventScroll:true})}
+function closeChap(){chap=-1;root.classList.remove('chap');document.body.classList.remove('lock');elCP.forEach(el=>el.classList.remove('in'));hidePv();setHash('')}
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+nodes.addEventListener('pointerover',e=>{const c=e.target.closest('[data-ch]');hovCh=c?+c.dataset.ch:null;});
+nodes.addEventListener('pointerout',e=>{if(e.target.closest('[data-ch]'))hovCh=null});
+nodes.addEventListener('pointerover',e=>{const b=e.target.closest('[data-p]');if(b&&e.pointerType=='mouse')showPv(b.dataset.p)});
+nodes.addEventListener('pointerout',e=>{const b=e.target.closest('[data-p]');if(b&&e.pointerType=='mouse'&&!b.contains(e.relatedTarget))hidePv()});
+nodes.addEventListener('focusin',e=>{const b=e.target.closest('[data-p]');if(b)showPv(b.dataset.p)});
+nodes.addEventListener('focusout',hidePv);
+let touch=false;nodes.addEventListener('pointerdown',e=>{touch=e.pointerType!='mouse'});
+nodes.addEventListener('click',e=>{const c=e.target.closest('[data-ch]'),b=e.target.closest('[data-p]');
+ if(c)return openChap(+c.dataset.ch);
+ if(b){if(touch&&pvFor!==b.dataset.p){showPv(b.dataset.p);return}openProject(b.dataset.p)}});
+$('#back').addEventListener('click',closeChap);
+s3.addEventListener('click',e=>{if(chap>=0&&!e.target.closest('button,a')&&touch)hidePv()});
+
+/* ---------------- project page ---------------- */
+const pp=$('#pp');let pageOpen=false;
+function openProject(id){
+ const p=P.find(q=>q.id==id);if(!p)return;const sib=CH[p.c].p,n=sib.indexOf(p);
+ const src=pv.classList.contains('on')&&pvFor==id?$('img',pv).getBoundingClientRect():null;
+ if(chap!==p.c)openChap(p.c,false);
+ const head=`<span class="l">${esc(p.who.toUpperCase())}<br><span class="mu">${esc(p.what.toUpperCase())}</span></span><h1 class="g">${esc(p.t)}</h1>`;
+ const nx=sib[n+1]||P[(P.indexOf(p)+1)%P.length],lab=sib[n+1]?'Next project':`Next chapter: ${CH[nx.c].t}`;
+ const nav=`<div class="nav"><button class="nx" data-c data-go="${nx.id}"><span class="l"><i></i>${esc(lab.toUpperCase())}</span><b>${esc(nx.t)}</b><img src="img/${nx.img}.jpg" alt=""></button><button class="l back" data-c data-act="home">Back to My Work</button></div>`;
+ pp.innerHTML=p.board?`<div class="bd"><div class="bar l"><button data-c data-act="chap">Back to ${esc(CH[p.c].t)}</button><span>My Work / ${esc(CH[p.c].t)}</span><span>${n+1} of ${sib.length}</span></div><div class="hero bh">${head}</div>
+  <figure class="board"><img class="lead" src="img/${p.board}.jpg" alt="${esc(p.alt[0])}"></figure><div class="pb">${nav}</div></div>`
+ :`<div class="ph"><div class="bar l"><button data-c data-act="chap">Back to ${esc(CH[p.c].t)}</button><span>My Work / ${esc(CH[p.c].t)}</span><span>${n+1} of ${sib.length}</span></div>
+  <figure class="shot${p.id=='labaz'?'':' wide'}"><span class="star"></span><img class="lead" src="img/${p.g[0]}.jpg" alt="${esc(p.alt[0])}"></figure>
+  <div class="hero">${head}</div>
+ </div>
+ <div class="pb">
+  ${p.s.map(([h,ps])=>`<div class="sec"><h3>${esc(h.toUpperCase())}</h3><div>${ps.map(x=>`<p>${x}</p>`).join('')}</div></div>`).join('')}
+  ${p.o?`<p class="out">${esc(p.o)}</p>`:''}
+  ${p.f?`<div class="sec"><h3>RESULTS &amp; KPIs</h3><div class="figs">${p.f.map(f=>`<div><b>${esc(f[0])}</b><span class="l mu">${esc(f[1].toUpperCase())}</span></div>`).join('')}</div></div>`:''}
+  ${p.u?`<p class="ext"><a data-c href="${p.u[0]}" target="_blank" rel="noopener">${esc(p.u[1])}</a>${p.ps?`<span class="l mu">${esc(p.ps)}</span>`:''}</p>`:''}
+  ${p.g.length>1||p.gt?`<div class="gh">${p.gt?`<h3 class="l mu">${esc(p.gt.toUpperCase())}</h3>`:''}<div class="gal g${p.g.length}${p.id=='labaz'||p.id=='ai-influencers'?' pt':''}">${p.g.slice(p.gt?0:1).map((k,i)=>`<img src="img/${k}.jpg" alt="${esc(p.alt[p.gt?i:i+1])}" loading="lazy">`).join('')}</div></div>`:''}
+  ${nav}
+ </div>`;
+ hidePv();root.classList.add('pg');pp.style.display='block';pp.scrollTop=0;pageOpen=true;document.body.classList.add('lock');
+ requestAnimationFrame(()=>{pp.classList.add('on');fit($('.hero h1',pp));
+  const img=$('img.lead',pp);if(src&&!calm){const d=img.getBoundingClientRect();img.style.transition='none';img.style.transform=`translate(${src.left-d.left}px,${src.top-d.top}px) scale(${src.width/d.width}) rotate(1.5deg)`;img.style.transformOrigin='0 0';
+   requestAnimationFrame(()=>{img.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';img.style.transform=''})}});
+ setHash(p.id);$('.bar button',pp).focus({preventScroll:true})}
+function closeProject(to){pp.classList.remove('on');pageOpen=false;root.classList.remove('pg');setTimeout(()=>{if(!pageOpen)pp.style.display='none'},calm?0:450);
+ if(to=='home'){closeChap()}else{document.body.classList.add('lock');setHash(CH[chap].id)}}
+function fit(h){const box=h.parentElement,maxW=box.clientWidth,maxH=innerHeight*(h.parentElement.classList.contains('bh')?.2:innerWidth>820?.46:.3);let s=Math.min(innerWidth*.196,innerHeight*.31);h.style.fontSize=s+'px';
+ const rg=document.createRange();rg.selectNodeContents(h);const wide=()=>Math.max(...[...rg.getClientRects()].map(r=>r.width));let guard=60;while(guard--&&(wide()>maxW+2||h.offsetHeight>maxH)&&s>34){s*=.94;h.style.fontSize=s+'px'}}
+pp.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-go]');if(!b)return;if(b.dataset.go){const id=b.dataset.go;openProject(id)}else closeProject(b.dataset.act)});
+addEventListener('keydown',e=>{if(e.key!='Escape')return;if(pageOpen)closeProject('chap');else if(chap>=0)closeChap()});
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const p=P.find(q=>q.id==h),c=CH.findIndex(q=>q.id==h);
+ if(p){scrollTo({top:secs[4].offsetTop,behavior:'instant'});openProject(p.id)}else if(c>=0){scrollTo({top:secs[4].offsetTop,behavior:'instant'});openChap(c,false)}}
+addEventListener('hashchange',route);
+
+/* ---------------- contact ---------------- */
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('lucabevilacqua.work@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent='Copy my email',2200)});
+fetch('cv.png',{method:'HEAD'}).then(r=>{if(r.ok){const c=$('#cv');c.removeAttribute('aria-disabled');$('span',c).textContent='Download my CV'}}).catch(()=>{});
+
+/* ---------------- cursor ---------------- */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ root.classList.add('cc');const cur=$('#cur');
+ $('#cur g').innerHTML=[...Array(8)].map((_,i)=>{const a=i*Math.PI/4+.2,c=Math.cos(a),s=Math.sin(a);return`<line x1="${(c*19).toFixed(1)}" y1="${(s*19).toFixed(1)}" x2="${(c*27).toFixed(1)}" y2="${(s*27).toFixed(1)}"/>`}).join('');
+ addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.toggle('on',!!e.target.closest('a,button'))},{passive:true});
+ addEventListener('pointerdown',()=>{cur.classList.remove('bang');void cur.offsetWidth;cur.classList.add('bang')});
+ document.addEventListener('pointerleave',()=>cur.style.transform='translate(-99px,-99px)')}
+
+/* ---------------- start ---------------- */
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,120)});
+document.fonts.ready.then(size);size();
+fetch('dust.json').then(r=>r.json()).then(d=>{dust=d;seed();place();lastP=-1;route()}).catch(()=>{dust=[];N=0});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
